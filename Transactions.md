@@ -79,12 +79,12 @@ and its concepts, this case we find adapt the *Transaction* concept in the work 
    * _Hashcash_ invalid :
       * It is waiting for a new transaction to try the *proof of work*
    
-    ![diagrama de flujo rxchain 1](https://user-images.githubusercontent.com/28746720/43290358-7ad86d3a-90f3-11e8-81c1-3f478f926f14.png)
+    ![diagrama de flujo rxchain](https://user-images.githubusercontent.com/28746720/46099693-1021cc00-c18d-11e8-84ab-53b097bee6c8.png)
     Flow diagram of a transaction (TX) in CryptoVault.
  
     <sup name="nota1">1</sup> In the [Prescrypto](https://www.prescrypto.com/) blog it is explained the *Proof of Work*.
  
- * __Funcionamiento.__
+ * __Functioning.__
 
    We will explain the operation of the transactions, counting the following user stories, referring to an initial transaction and a transaction respectively, for this keep in mind the following diagram;
    
@@ -99,7 +99,7 @@ and its concepts, this case we find adapt the *Transaction* concept in the work 
          * Encrypt the data with your public key;
          * Sign the encrypted payload<sup>[2](#nota2)</sup> with private key.
       * CryptoVault.    
-         * The signature of the encrypted *payload* is checked, in the field * validate*;
+         * The signature of the encrypted *payload* is checked, in the field *validate*;
          * The value of the *readable* field is added to the output; 
          * The *hash id* of the transaction is calculated;
          * The value of zero is assigned to the *previous hash*;          
@@ -107,28 +107,27 @@ and its concepts, this case we find adapt the *Transaction* concept in the work 
          * Whether or not a block is created in CryptoVault.
        
        *Remark*  
-       In the image of "Behavior of an initial transaction with a transaction in Back-End", it is necessary that in this case the private key of Mariano corresponds to the * public key<sub>rx<sub>0</sub></sub>*.
+       In the image of "Behavior of a initial transaction with a transaction", it is necessary that in this case the private key of Mariano corresponds to the * public key<sub>rx<sub>0</sub></sub>*.
  
-   2. Ahora que Mariano tiene sus datos en RxChain, quiere compartirlos con César, pues él esta esa interesado en sus datos; Mariano el acepta transferir sus datos (a cambio puede recibe un pago con una criptomoneda); en este caso se tiene que se hace una transacción, entonces ocurre:       
+   2. Now Mariano has this data in CryptVault, César is interested in Mariano's data; Marianoagrees to trasfer his data (in exchange he can receive a payment with a cryptocurrency), then we has a transaction:
    
-      * En Front-End
-         * Mariano ingresa a una Wallet con sus llaves públicas y privadas;
-         * Mariano recibe un lista de todas las transacciones a las que ha participado; 
-         * Mariano consulta sus transacciones tiene con readable true y la selecciona;
-         * Se decriptan los datos con la llave privada de Mariano: 
-         * Se encriptan los datos con la llave pública de César;
-         * Se firma el *payload* encriptado con la llave privada de Mariano.
-      * En Back-End
-         * Se comprueba la firma del *payload* encriptado, descripto en la definición de transacción;
-         * Se agrega el valor del campo *readable* en el output; 
-         * Se calcula el *hash id* de la transacción;
-         * Se asigna el valor correspondiente al *previous hash*, es decir, el valor del *hash id* de la Tx<sub>0</sub>;          
-         * Se realiza la *proof of work*;
-         * Se crea o no un block en RxChain.    
+      * Genobank Wallet
+         * Mariano enters the Genobank Wallet with your keys;
+         * Mariano receives a list of your all transactions; 
+         * Mariano consult your transaction with readable True and select one;
+         * Mariano deciphers the data and encrypts the data for César with his public key; 
+         * Mariano sign  the payload with his private key.
+      * CryptoVault
+         * The signature of the encrypted *payload* is checked, in the field *validate*;
+         * The value of the *readable* field is added to the output; 
+         * The *hash id* of the transaction is calculated;
+         * The corresponding value is assigned to the *previous hash*,i.e, the value of the * hash id * of the Tx<sub>0</sub>;          
+         * The *proof of work* is done;
+         * Whether or not a block is created in CryptoVault.    
          
-      *Observación*  
-       En la imagen del "Comportamiento de una transacción inicial con una transacción en Back-End", se tiene que en este caso la llave privada de Mariano le corresponde la *public key<sub>rx<sub>0</sub></sub>* y a César le corresponde la *public key<sub>rx<sub>1</sub></sub>*.
+      *Remark*  
+       In the image "Behavior of a initial transaction with a transaction", in this case the private key of Mariano corresponds to the *public key<sub>rx<sub>0</sub></sub>* and to César corresponds the *public key<sub>rx<sub>1</sub></sub>*.
 
-       Además Notemos que los datos para Mariano ahora tiene *readable* igual a False, por lo tanto Mariano no puede volverla a transferir y tampoco puede acceder a ellos; ya que ahora César es el dueño de los datos por que los datos estan encriptados con su llave pública.
-      
-      <sup name="nota2">2</sup> Diremos que el payload son los componentes del output generados en el back-end
+       Also note that the data for Mariano now has *readable* equal to False, therefore Mariano can not transfer it again and can not access them either; since now César is the owner of the data because the data is encrypted with his public key.
+
+      <sup name="nota2">2</sup> We will say that the payload is the components of the output generated in the back-end.
